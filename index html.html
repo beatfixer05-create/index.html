@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sylvan Waters - 釣りの世界</title>
+    <style>
+        /* ベーススタイル / 配色（要件1：落ち着いた雰囲気） */
+        :root {
+            --primary-color: #2c3e50; /* 濃いネイビー/スレート */
+            --accent-color: #5d6d7e;  /* グレーブルー */
+            --bg-color: #f4f6f7;      /* 薄いグレーホワイト */
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-light: #7f8c8d;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: "Yu Mincho", "Hiragino Mincho ProN", serif; /* 落ち着きを出すための明朝体 */
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+        }
+
+        /* ヘッダー */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #dcdcdc;
+            font-size: 1rem;
+        }
+
+        /* レイアウト共通 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            display: inline-block;
+            width: 100%;
+        }
+
+        /* Aboutセクション（要件2：ダミーテキスト） */
+        .about-text {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-main);
+        }
+
+        /* 季節の魚グリッド（要件3：時期ごとの魚） */
+        .season-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .fish-card {
+            background-color: var(--card-bg);
+            border-radius: 4px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .card-header {
+            padding: 20px;
+            background-color: #fafafa;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .season-badge {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            border-radius: 20px;
+            font-family: sans-serif;
+        }
+
+        .fish-name {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .dummy-text {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        /* タックル情報（要件4：仕掛けやタックル） */
+        .tackle-info {
+            background-color: #fdfdfd;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .tackle-title {
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .tackle-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.9rem;
+            font-family: sans-serif; /* 情報は見やすくゴシック体 */
+        }
+
+        .tackle-list li {
+            margin-bottom: 6px;
+            display: flex;
+        }
+
+        .tackle-label {
+            width: 80px;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        /* フッター */
+        footer {
+            background-color: var(--primary-color);
+            color: #bdc3c7;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            .season-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>静寂と釣り</h1>
+        <p>心おだやかな水辺の時間</p>
+    </header>
+
+    <main class="container">
+
+        <!-- イントロダクション -->
+        <section id="about">
+            <h2 class="section-title">釣りの魅力について</h2>
+            <div class="about-text">
+                <p>
+                    この文章はダミーテキストです。文字の大きさ、量、字間、行間等を確認するために入れています。
+                    釣りの楽しみは魚を釣ることだけではありません。水辺の静けさ、季節の風、そして道具の手入れに至るまで、その全てが魅力です。
+                    この文章はダミーテキストです。実際のサイトではここにコンセプトや挨拶文が入ります。
+                </p>
+            </div>
+        </section>
+
+        <!-- 季節ごとの釣りもの紹介 -->
+        <section id="seasonal-target">
+            <h2 class="section-title">季節の魚と推奨タックル</h2>
+            
+            <div class="season-grid">
+                
+                <!-- 春：メバル -->
+                <article class="fish-card">
+                    <div class="card-header">
+                        <h3 class="fish-name">春告魚（メバル）</h3>
+                        <span class="season-badge">Spring</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="dummy-text">
+                            春の訪れを告げる魚についての説明文がここに入ります。夜間のライトゲームが主体となります。
+                            警戒心が強いため、静かなアプローチが必要です。（ダミーテキスト）
+                        </p>
+                        
+                        <!-- 要件4：仕掛け・タックル -->
+                        <div class="tackle-info">
+                            <h4 class="tackle-title">Recommended Tackle</h4>
+                            <ul class="tackle-list">
+                                <li><span class="tackle-label">ロッド</span>7ft前後のライトゲームロッド</li>
+                                <li><span class="tackle-label">リール</span>2000番クラス スピニング</li>
+                                <li><span class="tackle-label">ライン</span>PE 0.3号 / フロロリーダー 4lb</li>
+                                <li><span class="tackle-label">仕掛け</span>ジグヘッド 1g 〜 2g + ワーム</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 夏：キス -->
+                <article class="fish-card">
+                    <div class="card-header">
+                        <h3 class="fish-name">海辺の女王（キス）</h3>
+                        <span class="season-badge">Summer</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="dummy-text">
+                            夏の砂浜からの投げ釣りについての説明文がここに入ります。初心者でも楽しみやすく、天ぷらなどの食味も抜群です。
+                            朝マズメの短時間が勝負となります。（ダミーテキスト）
+                        </p>
+
+                        <div class="tackle-info">
+                            <h4 class="tackle-title">Recommended Tackle</h4>
+                            <ul class="tackle-list">
+                                <li><span class="tackle-label">ロッド</span>9ft以上の投げ竿 または シーバスロッド</li>
+                                <li><span class="tackle-label">リール</span>3000番〜4000番 スピニング</li>
+                                <li><span class="tackle-label">ライン</span>PE 0.8号 / 力糸必須</li>
+                                <li><span class="tackle-label">仕掛け</span>ジェット天秤 8号 + キス針7号 2本針</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 秋：アオリイカ -->
+                <article class="fish-card">
+                    <div class="card-header">
+                        <h3 class="fish-name">アオリイカ</h3>
+                        <span class="season-badge">Autumn</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="dummy-text">
+                            秋のエギングシーズンについての説明文がここに入ります。新子の数釣りが楽しめる時期です。
+                            シャクリのアクションでイカにアピールします。（ダミーテキスト）
+                        </p>
+
+                        <div class="tackle-info">
+                            <h4 class="tackle-title">Recommended Tackle</h4>
+                            <ul class="tackle-list">
+                                <li><span class="tackle-label">ロッド</span>8ft エギング専用ロッド Mクラス</li>
+                                <li><span class="tackle-label">リール</span>2500番 ダブルハンドル推奨</li>
+                                <li><span class="tackle-label">ライン</span>PE 0.6号 / フロロリーダー 8lb</li>
+                                <li><span class="tackle-label">仕掛け</span>餌木（エギ） 2.5号 〜 3.0号</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 冬：カレイ -->
+                <article class="fish-card">
+                    <div class="card-header">
+                        <h3 class="fish-name">座布団（カレイ）</h3>
+                        <span class="season-badge">Winter</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="dummy-text">
+                            冬の投げ釣りについての説明文がここに入ります。寒さの中で価値ある一匹を狙う待ちの釣りです。
+                            産卵で接岸する大型を狙います。（ダミーテキスト）
+                        </p>
+
+                        <div class="tackle-info">
+                            <h4 class="tackle-title">Recommended Tackle</h4>
+                            <ul class="tackle-list">
+                                <li><span class="tackle-label">ロッド</span>4m前後の本格的な投げ竿</li>
+                                <li><span class="tackle-label">リール</span>大型スピニングリール（ドラグなし可）</li>
+                                <li><span class="tackle-label">ライン</span>ナイロン 3号 〜 4号</li>
+                                <li><span class="tackle-label">仕掛け</span>遊動式天秤 25号 + カレイ針 段差仕掛け</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Fishing Life Sample. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
